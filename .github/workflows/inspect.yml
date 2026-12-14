@@ -1,0 +1,19 @@
+name: Inspect Repository
+
+on:
+  push:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Print kernel details and file listing
+        run: |
+          uname -a
+          ls -la
+
+      - name: Print repository file count
+        run: find . -not -path './.git/*' -type f | wc -l
